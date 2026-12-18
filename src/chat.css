@@ -1,0 +1,54 @@
+.brand svg{box-shadow:0 4px 12px #6746df26;border-radius:10px}
+aside button,article,.primary{transition:background .2s,box-shadow .2s,color .2s,transform .2s}
+nav .active{background:linear-gradient(100deg,#edeaff,#f4f2ff)}
+.columns article:hover{box-shadow:0 8px 26px #2f2a6610}
+.content:has(.landing){max-width:none;position:relative;overflow:hidden;padding:0 5%;background:linear-gradient(#f6f7ff,#fcfcff 74%,#f8f9fd)}
+.landing,.dialogue{max-width:800px;margin:auto}
+.landing{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;justify-content:center;padding:40px 0 10vh;isolation:isolate}
+.intro{text-align:center;position:relative;animation:rise .6s ease both}
+.aurora{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 55% 29% at 30% 32%,#c5daff80,transparent),radial-gradient(ellipse 50% 36% at 76% 32%,#e2cbff94,transparent)}
+.aurora svg{width:100%;height:clamp(180px,30vh,340px);position:absolute;top:calc(50% - 340px);animation:breathe 10s ease-in-out infinite alternate}
+.aurora svg{mask-image:linear-gradient(90deg,#000 19%,transparent 43%,transparent 57%,#000 81%)}
+.jewel{width:80px;margin:0 auto 14px;filter:drop-shadow(0 12px 14px #8662ed44);animation:float 5s ease-in-out infinite}
+.intro h1{font-size:clamp(38px,4vw,54px);letter-spacing:-2.5px;line-height:1.16;font-weight:640;color:#1c1d37}
+.intro h1 span{background:linear-gradient(115deg,#5257ef,#9751f0);background-clip:text;color:transparent}
+.intro p{font-size:19px;color:#626981;letter-spacing:-.45px;margin:8px 0 32px}
+.askbox{border:1.5px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(115deg,#adbcff,#e6ddff,#cbadff) border-box;border-radius:23px;box-shadow:0 14px 40px -12px #7868c337,0 3px 9px #4e37900a;transition:box-shadow .3s;padding:19px}
+.askbox:focus-within{box-shadow:0 12px 42px #8656f426,0 0 0 4px #977aee18}
+.askbox textarea{resize:none;width:100%;font:inherit;font-size:16px;line-height:1.5;padding:1px 5px;outline:none;margin-bottom:12px}
+.askbox textarea::placeholder{color:#9197ad}
+.modes{display:flex;gap:5px}.modes button{padding:9px 12px;font-size:13px;border-radius:10px}
+.modes button[aria-pressed=true]{color:#6844e3;background:#f2efff}
+.send{width:39px;height:39px;border-radius:13px;justify-content:center;color:white;background:linear-gradient(125deg,#5960f5,#9146eb);box-shadow:0 5px 12px #7f4aec36}
+.send:disabled{opacity:.7}.send:hover{background:#6743ef;color:white;transform:translateY(-1px)}
+.suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 6px}
+.suggestions button{display:block;text-align:left;line-height:1.5;padding:18px;border-radius:17px;border:1px solid #e6e7f1;color:#535a75;background:#ffffffc9;font-size:14px;font-weight:430;box-shadow:0 3px 9px #31336804;transition:.22s}
+.suggestions button:hover{transform:translateY(-4px);border-color:#c0bafa;box-shadow:0 12px 28px #49458b14}
+.suggestions button div{display:flex;align-items:center;gap:10px;font-weight:600;color:#222940;margin-bottom:13px}
+.suggestions button span{padding:8px;border-radius:11px;background:#edeaff;color:#6951e7}
+.suggestions button:nth-child(2) span{background:#def8f4;color:#019687}
+.suggestions button:nth-child(3) span{background:#e8f1ff;color:#4079e3}
+.suggestions div>svg{margin-left:auto;color:#9098ac}
+.sample{text-align:center;margin-top:20px;font-size:11px;color:#82889e}
+.dialogue{min-height:calc(100dvh - 130px);display:flex;flex-direction:column}
+.dialogue .bubble{margin-top:32px}.reply h3 .jewel{width:34px;margin:0;animation:none}
+.reply details{margin:13px 0 16px;font-size:13px;color:#717890}
+.reply summary,.reply details div,.reveal small{display:flex;align-items:center;gap:8px}
+.reply summary{cursor:pointer;width:fit-content}.reply summary b,.reply details svg,.reveal small svg{color:#7852df}
+.reply details svg,.reveal small svg{width:16px;height:16px}.reply details div{margin:10px 7px;border-left:1px solid #e5defd;padding-left:20px}
+.reply .future{opacity:.5}.reply details i{width:11px;height:11px;border:1px solid;border-radius:50%;margin:0 2px}
+.reply p{color:#30364d;font-size:16px;line-height:1.8}.reply .actions{margin-bottom:14px}
+.streaming:after{content:'';display:inline-block;background:#795cf0;width:6px;height:16px;vertical-align:middle;margin-left:4px;animation:pulse .6s infinite alternate}
+.reveal,.content>.columns,.dialogue section{animation:rise .4s ease both}
+.reveal .plot polyline{stroke-dasharray:1800;animation:trace 1.5s ease both}
+.reveal small{margin-top:14px}.spin{animation:rotate 1.2s linear infinite}
+.anchor{scroll-margin-bottom:210px}.stickybox{position:sticky;bottom:0;padding:20px 0 12px;margin-top:auto;background:linear-gradient(transparent,#f8f9fc 20%);z-index:2}
+.stickybox .askbox{padding:12px 16px}.stickybox textarea{height:35px;margin-bottom:4px}.stickybox .sample{margin-top:10px}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes trace{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes float{50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes breathe{to{transform:scale(1.13,1.2) translateY(-6px)}}
+@keyframes pulse{to{opacity:.25}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:760px){.suggestions{grid-template-columns:1fr;gap:9px}.suggestions button{padding:12px;font-size:13px}.suggestions button div{margin-bottom:5px}.intro p{font-size:16px;margin-bottom:18px}.landing{padding:20px 0}.modes button{font-size:12px;gap:4px;padding:8px}.askbox{padding:12px}.jewel{width:60px}.aurora svg{top:0}.reply .actions{gap:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

@@ -1,0 +1,31 @@
+.screen0{isolation:isolate}
+.signals{position:fixed;inset:66px 0 0 var(--side);pointer-events:none;overflow:hidden;z-index:-1;transition:opacity 1s;background:radial-gradient(ellipse at 2% 95%,#cbdfff55,transparent 50%),radial-gradient(ellipse at 95% 84%,#dbcfff70,transparent 48%)}
+.collapsed .signals{left:0}
+.signals:before,.signals:after{content:"";position:absolute;inset:0}
+.signals:before{background-image:radial-gradient(#736dda32 .8px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(115deg,#000,transparent 37%,transparent 66%,#000)}
+.signals:after{background:radial-gradient(ellipse at 27% 35%,#83bcff28,transparent 45%),radial-gradient(ellipse at 73% 52%,#bf82ff28,transparent 41%);animation:skyglow 9s ease-in-out infinite alternate}
+.signals canvas{width:100%;height:100%;mask-image:radial-gradient(ellipse 43% 44% at 50% 46%,transparent 15%,#0002 42%,black 98%)}
+.ghost-market{position:absolute;width:clamp(146px,16vw,275px);color:#6552d9;opacity:.22;letter-spacing:.08em;font:12px monospace;animation:market-drift 12s ease-in-out infinite alternate}
+.ghost-market svg{width:100%;overflow:visible}
+.market0{top:10%;left:6%;color:#4f82db}
+.market1{bottom:8%;right:4%;animation-delay:-6s;text-align:right}
+.intro:before{content:"";pointer-events:none;position:absolute;left:50%;top:40px;width:210px;height:210px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#fff 0%,#e4e0ff77 34%,#a9a5ff30 49%,transparent 70%);animation:halo 4s ease-in-out infinite;z-index:-1}
+.landing:has(.typing) .askbox,.dialogue:has(.typing) .askbox{animation:input-light 2.6s ease-in-out infinite alternate}
+.signals:is(.thinking,.query,.reading,.writing){mask-image:linear-gradient(90deg,black,transparent 33%,transparent 67%,black)}
+.signals:is(.thinking,.query){opacity:.6;background:radial-gradient(ellipse at left,#baceff77,transparent 52%),radial-gradient(ellipse at right,#cab8ff91,transparent 52%)}
+.signals:is(.thinking,.query) canvas{mask-image:none}
+.signals.reading{opacity:.17}.signals.writing{opacity:.42}
+.dialogue .ghost-market{display:none}
+.dialogue:has(.thinking,.query) .reply:last-child .spin{color:#6938de}
+.dialogue:has(.thinking,.query) section:last-of-type h3 .jewel{animation:analysis-light 1.2s ease infinite alternate}
+.dialogue:has(.typing) .signals{opacity:.4}
+@keyframes market-drift{to{transform:translate(9px,-12px)}}
+@keyframes input-light{from{box-shadow:0 9px 32px #7859ed26,0 0 0 3px #9572ff17}to{box-shadow:-12px 10px 44px #619dff40,12px 8px 42px #be88ff47,0 0 0 4px #9572ff24}}
+@keyframes halo{50%{opacity:.48;transform:translate(-50%,-50%) scale(.83)}}
+@keyframes analysis-light{to{filter:drop-shadow(0 0 8px #7356ffb3);transform:scale(1.16)}}
+@keyframes skyglow{to{transform:scale(1.3) rotate(10deg);opacity:.5}}
+@media(max-width:900px){.signals{left:0}}
+@media(max-width:760px),(max-height:760px){.ghost-market{display:none}}
+@media(max-width:620px){.signals{top:54px}.signals canvas{opacity:.7}.intro:before{top:30px;width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){.screen0 *,.screen0 :before,.screen0 :after{animation:none!important;transition:none!important}}
+
