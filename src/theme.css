@@ -1,0 +1,71 @@
+.preferences .appearance{padding:21px 24px}
+.appearance p{margin:5px 0 15px;font-size:13px}
+.appearance [role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.appearance button{display:block;padding:6px;border:1px solid var(--line);border-radius:13px}
+.appearance button[aria-pressed=true]{border-color:var(--purple);box-shadow:0 0 0 2px #8260fe25;color:var(--purple)}
+.appearance button>span:last-child{display:flex;align-items:center;gap:7px;margin:10px 5px 5px;font-size:13px}
+.appearance button svg.lucide{width:16px;height:16px}
+.appearance button svg:last-child:not(:first-child){margin-left:auto}
+.preview-theme{display:grid;grid-template-columns:24% 1fr;grid-template-rows:1fr 2fr;gap:6px;height:85px;padding:8px;background:linear-gradient(130deg,#e3eaff,#f0eaff);border-radius:8px}
+.preview-theme i{background:white;border-radius:5px}
+.preview-theme i:first-child{grid-row:span 2;background:linear-gradient(white 16%,#baadff 16% 30%,white 30%)}
+.preview-theme i:last-child{background:linear-gradient(125deg,#8270ff,#a287ee)}
+.preview-theme.Dark{background:#101529}
+.preview-theme.Dark i{background-color:#303850}
+.preview-theme.Dark i:first-child{background:linear-gradient(#303850 16%,#8374ec 16% 30%,#303850 30%)}
+.preview-theme.System{background:linear-gradient(90deg,#e6eaff 50%,#101529 50%)}
+.preview-theme.System i:nth-child(2){background:linear-gradient(90deg,white 32%,#303850 32%)}
+@media(max-width:540px){.appearance [role=group]{gap:6px}.appearance button>span:last-child{margin:7px 0 2px;font-size:11px;justify-content:center}.appearance button svg.lucide{display:none}.preferences .appearance{padding:14px}.preview-theme{height:62px;padding:4px;gap:3px}}
+
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --base:#0e1322;--surface:#191f32;--raised:#222a41;--line:#323b54;--subtle:#a8b3ce;--ink:#f0f2ff;
+ --purple:#baa5ff;--muted:#a8b3ce;--tint:#342d58;--shadow:0 8px 28px #07091828;
+ background:var(--base);color:var(--ink)
+}
+html[data-theme=dark] :is(aside,header,article,.reader,.reader-bottom,.dialog,.nav-menu,:where(#global-results),.choices,.inspector,.widget:not(.w0),.ring>div,.outline,.chips button:not(.soft),.tickers button,.digestLinks button){
+ background:var(--surface);border-color:var(--line);color:var(--ink)
+}
+html[data-theme=dark] :is(aside,header){background:#13192a}
+html[data-theme=dark] :is(button:not(.primary,.new-chat,.send,.ant-btn),p,.global-search kbd,.meta,.reply details,.sample,.legend>div,.adminStats article,.inspector label,.stats div,.edit-status,.reading-meta,.context-list small,.section,.context-list .group-title,.gridline span,.canvas small,.nav-menu [role=menuitem],:where(#global-results) button){color:var(--subtle)}
+html[data-theme=dark] :is(.profile,.heading h1,.screen4 h1,.preferences h1,.meta b,.story-title,.intro h1,.suggestions button div,.reply p,.stats strong,.tickers button,.legend b,.adminStats strong,.preferences .row,.reader summary,.widget-table th){color:var(--ink)}
+html[data-theme=dark] :is(.context-list,.quote,.global-search kbd,.widget-table td,.widget-table th,.reply details div,.gridline,.tabs){border-color:var(--line)}
+html[data-theme=dark] :is(.active,.here,.here .sub,.soft,.profile span,.date span,.modes button[aria-pressed=true],.reading-meta span,.badge,.suggestions button span,.note,.proposal,.drag-handle,.sort-guide,.bubble,.tool-tabs .chosen,.period .chosen,:where(#global-results) button[aria-selected=true],.nav-menu [data-highlighted],.reader-bar button[aria-pressed=true]){background:var(--tint);color:var(--purple)}
+html[data-theme=dark] :is(.selected,.ask,.side .full,.digest .ai-label,.reading-note h3,.reply summary b,.reply details svg,.row svg,.library svg,.prompt svg,.reader summary svg,.context-list .create-board,.appearance button[aria-pressed=true],.widget-title h3 svg){color:var(--purple)}
+html[data-theme=dark] .tabs .selected{border-color:var(--purple)}
+html[data-theme=dark] :is(.green,.b1,.suggestions button:nth-child(2) span){color:#44d7b5}
+html[data-theme=dark] :is(.b1,.suggestions button:nth-child(2) span){background:#153e40}
+html[data-theme=dark] :is(.b2,.suggestions button:nth-child(3) span){background:#213958;color:#7abcdc}
+html[data-theme=dark] :is(.red,.danger,.edit-status button){color:#ff859b}
+html[data-theme=dark] :is(.global-search:focus-within,input,.global-search input:focus,.reader-bottom input,.inspector textarea,.inspector select,.board-dialog select,.plot,.period,.tool-tabs,.library,.prompt,.widget-table th,.bars span,.side .chips button){background:var(--raised);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] :is(input,textarea)::placeholder{color:#a5afcc}
+html[data-theme=dark] :is(button:not(.primary,.send,.new-chat,.dismiss,.ant-btn):hover,.entry:hover,.entry:focus-within,.entry .more[data-state=open]){background:#302e52;color:#d4c8ff}
+html[data-theme=dark] :is(.content:has(.landing),main:has(.mist),.workbench.present){background:linear-gradient(165deg,#121b34,#14162b 380px,var(--base) 760px)}
+html[data-theme=dark] .mist{background:radial-gradient(ellipse at 80% 0,#382969,transparent 60%)}
+html[data-theme=dark] .aurora{background:radial-gradient(ellipse 55% 36% at 30% 32%,#253b7659,transparent),radial-gradient(ellipse 50% 36% at 76% 32%,#512e815c,transparent)}
+html[data-theme=dark] .signals{background:radial-gradient(ellipse at 2% 95%,#1d376d59,transparent 50%),radial-gradient(ellipse at 95% 84%,#4a256759,transparent 48%)}
+html[data-theme=dark] .signals:after{opacity:.34;animation:none}
+html[data-theme=dark] .intro:before{background:radial-gradient(#a680ff3d,transparent 65%)}
+html[data-theme=dark] .intro h1 span{background-image:linear-gradient(115deg,#90a4ff,#cf90ff)}
+html[data-theme=dark] .askbox{background:linear-gradient(#1b2136,#191f32) padding-box,linear-gradient(125deg,#716fc1,#453d67,#9569dc) border-box;box-shadow:0 14px 40px #07091145}
+html[data-theme=dark] .askbox textarea{color:var(--ink)}
+html[data-theme=dark] .suggestions button{background:#191f32de;border-color:var(--line)}
+html[data-theme=dark] .stickybox{background:linear-gradient(transparent,var(--base) 20%)}
+html[data-theme=dark] :is(.identity,.reading-note,.tickers button[aria-pressed=true]){background:linear-gradient(120deg,#1e2946,#312759);border-color:#7162b4}
+html[data-theme=dark] .digest{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(120deg,#5566a4,#4f3e75,#7965b1) border-box;border-color:transparent}
+html[data-theme=dark] .reader-scroll{background:linear-gradient(#252542,var(--surface) 235px)}
+html[data-theme=dark] .canvas polyline{stroke:#ab92ff}
+html[data-theme=dark] .canvas .dot{background:#b9a2ff;border-color:#473a76}
+html[data-theme=dark] .tickers button[aria-pressed=true] .spark{color:#b9a2ff}
+html[data-theme=dark] .insight p{color:#e0dffa}
+html[data-theme=dark] .widget.picked{border-color:#9989f5}
+html[data-theme=dark] .widget .drag-handle{background:var(--tint);color:var(--purple)}
+html[data-theme=dark] .widget[data-moving=true]{background:var(--raised)}
+html[data-theme=dark] .reader-dim,html[data-theme=dark] .overlay{background:#03061599}
+html[data-theme=dark] #global-results{background:var(--surface)}
+html[data-theme=dark] #global-results button{color:var(--subtle)}
+html[data-theme=dark] #global-results button:is([aria-selected=true],:hover){background:var(--tint);color:var(--purple)}
+html[data-theme=dark] .global-search input{background:var(--raised);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .global-search input:focus{border-color:#9280ea}
+html[data-theme=dark] .global-search kbd{color:var(--subtle);border-color:var(--line)}
+

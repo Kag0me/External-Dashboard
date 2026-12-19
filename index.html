@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XFC1 Insights</title></head>
+<body style="margin:0"><script>
+  const appearance = localStorage.getItem('xfc:appearance')
+  if (appearance === 'Dark' || (appearance === 'System' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark'
+  }
+</script><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
