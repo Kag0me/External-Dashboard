@@ -29,6 +29,8 @@ import './theme.css'
 const nav=['Chat','Feed','Dashboard','Settings','Admin Console']
 const icons=[MessageSquare,Newspaper,LayoutDashboard,Settings,ShieldCheck]
 const types=[Activity,BookOpen,Globe,ChartNoAxesCombined]
+import {LocalFx} from './LocalFx'
+
 function App(){
  const appearance=useAppearance()
 
@@ -138,6 +140,7 @@ function App(){
  {page===2&&current&&<Dashboard key={board} boards={boards} board={board} select={select} change={changeBoard} notify={tell} create={()=>{rename('');show('New dashboard')}} ask={(id,pair)=>send(id===0?'Analyze '+quotes[pair][0]+' over 30 sessions':'Explain this insight: '+stories[id].title,id)}/>} 
  {page===2&&!current&&<article className="blank"><LayoutDashboard/><h2>No dashboards yet</h2><button className="primary" onClick={()=>{rename('');show('New dashboard')}}><Plus/>New dashboard</button></article>}
  {page===3&&<div className="preferences"><h1>Personal settings</h1>
+ {import.meta.env.DEV&&<LocalFx/>}
  <div className="identity"><Ribbon/><div>WZ</div><h2>Willie Zhang<small>{role} · Demo workspace</small></h2></div>
  <Appearance {...appearance}/>
  <article>{['Personalize feed','Edit watchlist','Switch demo role'].map((t,i)=>{const Icon=[SlidersHorizontal,Eye,UserRound][i];return <button key={t} className="row" onClick={()=>show(t)}><span className={'badge b'+i}><Icon/></span><div>{t}<small>{[topics.join(' · ')||'No interests selected',watch.length+' currency pairs',role][i]}</small></div><ChevronRight/></button>})}</article><small>Preferences stay in this browser. Demo roles only change the workspace view.</small></div>}
