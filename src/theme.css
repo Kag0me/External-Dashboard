@@ -23,7 +23,7 @@
  --purple:#baa5ff;--muted:#a8b3ce;--tint:#342d58;--shadow:0 8px 28px #07091828;
  background:var(--base);color:var(--ink)
 }
-html[data-theme=dark] :is(aside,header,article,.reader,.reader-bottom,.dialog,.nav-menu,:where(#global-results),.choices,.inspector,.widget:not(.w0),.ring>div,.outline,.chips button:not(.soft),.tickers button,.digestLinks button){
+html[data-theme=dark] :is(aside,header,article,.reader,.reader-bottom,.dialog,.nav-menu,:where(#global-results),.choices,.inspector,.widget:not(.w0),.donut-chart>div,.outline,.chips button:not(.soft),.tickers button,.digestLinks button){
  background:var(--surface);border-color:var(--line);color:var(--ink)
 }
 html[data-theme=dark] :is(aside,header){background:#13192a}

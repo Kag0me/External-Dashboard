@@ -10,7 +10,7 @@ export function Graph({id=0,pair=0,large=false,initial=30}:{id?:number,pair?:num
  const [pick,unit]=id===1?['$250M','Total posted']:['24%','Above 10 days']
  const [colors,total]=[['#7557ed','#2abdb4','#f6b552'],rows.reduce((acc,r)=>acc+r[1],0)] as const
  let start=0
- return <div className="segments"><div className="ring" style={{background:'conic-gradient('+rows.map((r,i)=>{let n=start;start+=r[1]/total*100;return colors[i]+' '+n+'% '+start+'%'}).join(',')+')'}}><div>{pick}<small>{unit}</small></div></div>
+ return <div className="segments"><div className="donut-chart" style={{background:'conic-gradient('+rows.map((r,i)=>{let n=start;start+=r[1]/total*100;return colors[i]+' '+n+'% '+start+'%'}).join(',')+')'}}><div>{pick}<small>{unit}</small></div></div>
  <div className="legend">{rows.map(([name,n],i)=><div key={name}><i style={{background:colors[i]}}/>{name}<b>{n}{id===1?'%':''}</b></div>)}</div></div>
  }
  const a=historyFor(pair).slice(-period),x=(i:number)=>i*600/(period-1)

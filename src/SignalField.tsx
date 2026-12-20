@@ -38,6 +38,7 @@ export function SignalField({phase}:{phase:Phase}){
      const c=ctx!
      const mode=live.current
      const active=mode==='query'||mode==='thinking'
+     const calm=mode==='idle'||mode==='reading'||mode==='typing'
      c.clearRect(0,0,w,h)
      if(pointer.power){
        const glow=c.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,185)
@@ -50,7 +51,9 @@ export function SignalField({phase}:{phase:Phase}){
        const near=Math.max(0,1-d/175)*pointer.power
        x+=(pointer.x-x)*near*.15;y+=(pointer.y-y)*near*.15
        const glow=active?Math.pow((1+Math.sin(time*6-i))/2,4):0
-       return {x,y,near,r:s.size+near*1.6+glow*2,light:.45+.17*Math.sin(s.phase+time)+near*.3+glow*.4}
+       const brightness=calm ? .725+.08*Math.sin(s.phase+time) : .45+.17*Math.sin(s.phase+time)
+       const radius=calm ? Math.max(.85,s.size) : s.size
+       return {x,y,near,r:radius+near*1.6+glow*2,light:brightness+near*.3+glow*.4}
      })
      const reach=Math.min(162,Math.max(94,Math.sqrt(w*h/points.length)*1.66))
      c.lineWidth=.85
