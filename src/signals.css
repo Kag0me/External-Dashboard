@@ -14,7 +14,8 @@
 .signals:is(.thinking,.query,.reading,.writing){mask-image:linear-gradient(90deg,black,transparent 33%,transparent 67%,black)}
 .signals:is(.thinking,.query){opacity:.6;background:radial-gradient(ellipse at left,#baceff77,transparent 52%),radial-gradient(ellipse at right,#cab8ff91,transparent 52%)}
 .signals:is(.thinking,.query) canvas{mask-image:none}
-.signals.reading{opacity:.17}.signals.writing{opacity:.42}
+.signals.reading{opacity:.36}.signals.writing{opacity:.42}
+html[data-theme=dark] .signals.reading{opacity:.44}
 .dialogue .ghost-market{display:none}
 .dialogue:has(.thinking,.query) .reply:last-child .spin{color:#6938de}
 .dialogue:has(.thinking,.query) section:last-of-type h3 .jewel{animation:analysis-light 1.2s ease infinite alternate}
